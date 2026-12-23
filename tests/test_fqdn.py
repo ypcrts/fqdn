@@ -251,6 +251,18 @@ class TestEquality:
             "trainwreck.com", allow_underscores=True
         )
 
+    def test_invalid_fqdns_can_be_equal(self):
+        # The constructor accepts invalid names so callers can check
+        # is_valid; comparing them must not raise.
+        assert FQDN("invalid") == FQDN("INVALID.")
+        assert FQDN("a..b") == FQDN("a..b")
+        assert FQDN("invalid") != FQDN("other")
+
+    def test_not_equal_to_other_types(self):
+        assert (FQDN("trainwreck.com") == "trainwreck.com") is False
+        assert (FQDN("trainwreck.com") != "trainwreck.com") is True
+        assert (FQDN("trainwreck.com") == None) is False  # noqa: E711
+
 
 class TestHash:
     def test_is_hashable(self, a_u):
@@ -288,6 +300,10 @@ class TestHash:
         assert hash(FQDN("trainwreck.com.", allow_underscores=False)) == hash(
             FQDN("trainwreck.com", allow_underscores=True)
         )
+
+    def test_invalid_fqdns_are_hashable(self):
+        assert hash(FQDN("invalid")) == hash(FQDN("INVALID."))
+        assert len({FQDN("invalid"), FQDN("INVALID.")}) == 1
 
 
 @pytest.mark.parametrize("name", ["example.com\n", "example.com.\n"])

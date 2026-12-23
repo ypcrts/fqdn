@@ -9,6 +9,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Reject FQDNs ending in a newline instead of treating them as valid names.
+- Comparing or hashing an invalid `FQDN` no longer raises `ValueError`;
+  equality now uses the normalized name and returns `NotImplemented`
+  for other types instead of `None`.
 
 ### Added
 
