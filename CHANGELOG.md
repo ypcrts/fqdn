@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Reject FQDNs ending in a newline instead of treating them as valid names.
+- Reject non-ASCII digits and case-folding lookalikes (e.g. Arabic-Indic
+  digits, long s) that the validation regex previously accepted as ASCII.
 
 ### Added
 
