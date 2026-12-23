@@ -137,12 +137,23 @@ class FQDN:
 
         return self._fqdn
 
+    @property
+    def _normalized(self):
+        # The lowercased name in absolute form, without validating it.
+        # For a valid FQDN this is exactly ``absolute``; for an invalid
+        # one it still gives equality and hashing a stable key, so
+        # comparing candidate names does not raise.
+        if self._fqdn.endswith("."):
+            return self._fqdn
+        return "{0}.".format(self._fqdn)
+
     def __eq__(self, other):
         if isinstance(other, FQDN):
-            return self.absolute == other.absolute
+            return self._normalized == other._normalized
+        return NotImplemented
 
     def __hash__(self):
-        return hash(self.absolute) + hash("fqdn")
+        return hash(self._normalized) + hash("fqdn")
 
 
 class _K8sName:
