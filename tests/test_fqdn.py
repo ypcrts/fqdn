@@ -88,6 +88,15 @@ class TestFQDNValidation:
         self.__assert_invalid_fwd_and_bkwd_from_seq(
             "x", "\x01\x02\x01", allow_underscores=a_u
         )
+        # Unicode digits and case-folding lookalikes are not ASCII LDH:
+        # "\d" matches e.g. Arabic-Indic digits and IGNORECASE matches
+        # the long s (U+017F) as "s".
+        self.__assert_invalid_fwd_and_bkwd_from_seq(
+            "example", "c\u0661m", allow_underscores=a_u
+        )
+        self.__assert_invalid_fwd_and_bkwd_from_seq(
+            "\u017fecret", "com", allow_underscores=a_u
+        )
 
     def test_underscores_extra_mode(self):
         self.__assert_valid_fwd_and_bkwd_from_seq("_", "dog", allow_underscores=True)

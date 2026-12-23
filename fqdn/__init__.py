@@ -27,10 +27,10 @@ class FQDN:
     """
 
     PREFERRED_NAME_SYNTAX_REGEXSTR = (
-        r"^((?![-])[-A-Z\d]{1,63}(?<!-)[.])*(?!-)[-A-Z\d]{1,63}(?<!-)[.]?\Z"
+        r"^((?![-])[-A-Za-z0-9]{1,63}(?<!-)[.])*(?!-)[-A-Za-z0-9]{1,63}(?<!-)[.]?\Z"
     )
     ALLOW_UNDERSCORES_REGEXSTR = (
-        r"^((?![-])[-_A-Z\d]{1,63}(?<!-)[.])*(?!-)[-_A-Z\d]{1,63}(?<!-)[.]?\Z"
+        r"^((?![-])[-_A-Za-z0-9]{1,63}(?<!-)[.])*(?!-)[-_A-Za-z0-9]{1,63}(?<!-)[.]?\Z"
     )
 
     def __init__(self, fqdn, *nothing, **kwargs):
@@ -59,7 +59,7 @@ class FQDN:
             if not self._allow_underscores
             else FQDN.ALLOW_UNDERSCORES_REGEXSTR
         )
-        return re.compile(regexstr, re.IGNORECASE)
+        return re.compile(regexstr)
 
     @cached_property
     def is_valid(self):
