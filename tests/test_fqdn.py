@@ -168,6 +168,11 @@ class TestMinLabels:
         assert FQDN("label.babel.", min_labels=1).is_valid
         assert not FQDN(".label.babel", min_labels=1).is_valid
 
+    @pytest.mark.parametrize("min_labels", [0, -1, 1.5, "2", None, True])
+    def test_min_labels_must_be_a_positive_integer(self, min_labels):
+        with pytest.raises(ValueError):
+            FQDN("label.babel", min_labels=min_labels)
+
     def test_min_labels_valid_set_to_3(self):
         assert not FQDN("label", min_labels=3).is_valid
         assert not FQDN("label.babel", min_labels=3).is_valid

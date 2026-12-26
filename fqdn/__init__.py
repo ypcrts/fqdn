@@ -44,7 +44,14 @@ class FQDN:
             raise ValueError("fqdn must be str")
         self._fqdn = fqdn.lower()
         self._allow_underscores = kwargs.get("allow_underscores", False)
-        self._min_labels = kwargs.get("min_labels", 2)
+        min_labels = kwargs.get("min_labels", 2)
+        if (
+            isinstance(min_labels, bool)
+            or not isinstance(min_labels, int)
+            or min_labels < 1
+        ):
+            raise ValueError("min_labels must be a positive integer")
+        self._min_labels = min_labels
 
     def __str__(self):
         """
