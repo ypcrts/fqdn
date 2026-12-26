@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Reject FQDNs ending in a newline instead of treating them as valid names.
+- Reject a `min_labels` that is not a positive integer instead of failing
+  later with a `TypeError` or silently accepting it.
 
 ### Added
 
